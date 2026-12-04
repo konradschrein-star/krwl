@@ -1,0 +1,52 @@
+{
+  "name": "krwl",
+  "version": "0.1.0",
+  "description": "Zero-dependency local-business & website contact/social crawler built on Node ESM, native fetch, and built-in SQLite.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "krwl": "./bin/krwl.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./fetcher": "./src/core/fetcher.js",
+    "./socials": "./src/core/socials.js",
+    "./structured": "./src/core/structured.js",
+    "./contacts": "./src/core/contacts.js",
+    "./enrich": "./src/core/enrich.js",
+    "./store": "./src/core/store.js",
+    "./osm": "./src/sources/osm.js"
+  },
+  "scripts": {
+    "krwl": "node bin/krwl.js",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node --test test/*.test.mjs && node bin/krwl.js --help"
+  },
+  "keywords": [
+    "scraper",
+    "crawler",
+    "osint",
+    "openstreetmap",
+    "lead-generation",
+    "contacts",
+    "instagram",
+    "json-ld",
+    "sqlite",
+    "nodejs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/konradschrein-star/krwl.git"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.45.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

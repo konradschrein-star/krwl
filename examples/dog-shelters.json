@@ -1,0 +1,17 @@
+{
+  "name": "dog-shelters",
+  "description": "Discover animal shelters via OpenStreetMap and extract website, Instagram handle, social links, emails, and phone numbers.",
+  "osm": {
+    "preset": "animal_shelter",
+    "in": "Berlin, Germany"
+  },
+  "enrich": {
+    "maxSubpages": 4,
+    "concurrency": 5,
+    "hostDelayMs": 1500
+  },
+  "export": {
+    "format": "csv",
+    "out": "out/dog-shelters.csv"
+  }
+}

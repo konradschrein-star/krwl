@@ -1,0 +1,4 @@
+# Example seed URLs (one per line, # comments ignored)
+https://tierschutz-berlin.de
+https://www.battersea.org.uk
+https://www.dogstrust.org.uk

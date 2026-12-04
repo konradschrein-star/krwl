@@ -1,0 +1,30 @@
+# Dependencies & caches
+node_modules/
+.krwl/
+.cache/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Output & logs
+out/
+output/
+*.csv
+*.jsonl
+*.log
+*.bak
+*.bak-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
