@@ -4,6 +4,18 @@
   "description": "Zero-dependency local-business & website contact/social crawler built on Node ESM, native fetch, and built-in SQLite.",
   "type": "module",
   "license": "MIT",
+  "author": "Konrad Schreiner",
+  "homepage": "https://github.com/konradschrein-star/krwl#readme",
+  "bugs": {
+    "url": "https://github.com/konradschrein-star/krwl/issues"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=22.5.0"
   },

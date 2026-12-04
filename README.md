@@ -1,5 +1,10 @@
 # krwl
 
+[![CI](https://github.com/konradschrein-star/krwl/actions/workflows/ci.yml/badge.svg)](https://github.com/konradschrein-star/krwl/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D22.5-brightgreen)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Zero-dependency local-business & website contact/social crawler built on Node.js ESM, native `fetch`, and built-in `node:sqlite`.**
 
 Discover organizations anywhere in the world via OpenStreetMap (or bring your own URL/CSV list), politely crawl their homepage + `/contact` + `/about` + `/impressum` subpages, extract **Instagram handles**, social profiles, emails, phones, and Schema.org metadata deterministically with **zero API keys**, deduplicate into SQLite, and export clean CSV/JSONL.
@@ -32,6 +37,19 @@ node bin/krwl.js run --query animal_shelter --in "Berlin, Germany" --limit 25 --
 
 # 3. Or run a saved JSON profile
 node bin/krwl.js run --profile examples/dog-shelters.json
+```
+
+Example output from `node bin/krwl.js inspect https://tierschutz-berlin.de`:
+
+```text
+URL:        https://tierschutz-berlin.de/
+Status:     enriched
+Name:       Tierheim Berlin
+Instagram:  @tierschutzberlin (https://instagram.com/tierschutzberlin)
+Emails:     tierheim@tierschutz-berlin.de, tierschutz@tierschutz-berlin.de, presse@tierschutz-berlin.de, ...
+Phones:     +4930768880, +493076888190, ...
+Socials:    facebook: https://facebook.com/TierschutzBerlin | linkedin: https://linkedin.com/company/tierschutzberlin | x: https://x.com/tvbberlin | tiktok: https://tiktok.com/@tierschutzberlin | youtube: https://youtube.com/user/tierschutzberlin
+Pages:      4 crawled (quality: 85/100)
 ```
 
 Optional global link:
