@@ -1,6 +1,7 @@
 # krwl
 
 [![CI](https://github.com/konradschrein-star/krwl/actions/workflows/ci.yml/badge.svg)](https://github.com/konradschrein-star/krwl/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40konradschreiner%2Fkrwl)](https://www.npmjs.com/package/@konradschreiner/krwl)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.5-brightgreen)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -25,21 +26,29 @@ Distilled from an internal production crawler that resolved **286,000+ businesse
 
 ## Quick Start (30 seconds)
 
+Run instantly via `npx` (no install, no API keys) or install globally:
+
+```bash
+# 1. Inspect any single website right now
+npx @konradschreiner/krwl inspect https://tierschutz-berlin.de
+
+# 2. Discover dog shelters in Berlin, crawl websites for Instagram/email/phone, export CSV
+npx @konradschreiner/krwl run --query animal_shelter --in "Berlin, Germany" --limit 25 --out out/shelters.csv
+
+# 3. Or install globally so `krwl` is always on your PATH
+npm install -g @konradschreiner/krwl
+krwl inspect https://tierschutz-berlin.de
+```
+
+Or run straight from a clone:
+
 ```bash
 git clone https://github.com/konradschrein-star/krwl.git
 cd krwl
-
-# 1. Inspect any single website right now (no setup, no API keys)
-node bin/krwl.js inspect https://tierschutz-berlin.de
-
-# 2. Discover dog shelters in Berlin, crawl websites for Instagram/email/phone, export CSV
-node bin/krwl.js run --query animal_shelter --in "Berlin, Germany" --limit 25 --out out/shelters.csv
-
-# 3. Or run a saved JSON profile
 node bin/krwl.js run --profile examples/dog-shelters.json
 ```
 
-Example output from `node bin/krwl.js inspect https://tierschutz-berlin.de`:
+Example output from `krwl inspect https://tierschutz-berlin.de`:
 
 ```text
 URL:        https://tierschutz-berlin.de/
@@ -139,7 +148,7 @@ source, status, quality_score, pages_crawled, enriched_at
 ## Programmatic Usage
 
 ```js
-import { Fetcher, enrichSite, discoverOsm } from 'krwl';
+import { Fetcher, enrichSite, discoverOsm } from '@konradschreiner/krwl';
 
 const fetcher = new Fetcher({ hostDelayMs: 1500, respectRobots: true });
 

@@ -1,5 +1,5 @@
 {
-  "name": "krwl",
+  "name": "@konradschreiner/krwl",
   "version": "0.1.0",
   "description": "Zero-dependency local-business & website contact/social crawler built on Node ESM, native fetch, and built-in SQLite.",
   "type": "module",
@@ -20,7 +20,7 @@
     "node": ">=22.5.0"
   },
   "bin": {
-    "krwl": "./bin/krwl.js"
+    "krwl": "bin/krwl.js"
   },
   "exports": {
     ".": "./src/index.js",
@@ -51,7 +51,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/konradschrein-star/krwl.git"
+    "url": "git+https://github.com/konradschrein-star/krwl.git"
   },
   "peerDependencies": {
     "playwright": ">=1.45.0"
